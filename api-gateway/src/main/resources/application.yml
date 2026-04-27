@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: docker
+  cloud:
+    config:
+      # réseau interne à Docker pour atteindre le service 'config-server'
+      uri: http://config-server:8888
+      fail-fast: true
+      retry:
+        initial-interval: 3000
+        multiplier: 1.5
+        max-attempts: 10
+  config:
+    import: "optional:configserver:http://config-server:8888"
+
+logging:
+  level:
+    org.springframework.cloud.config.client: DEBUG

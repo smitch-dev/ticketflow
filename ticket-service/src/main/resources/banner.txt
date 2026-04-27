@@ -1,0 +1,10 @@
+_______ _      _        _     ______ _
+ |__   __(_)    | |      | |   |  ____| |
+    | |   _  ___| | _____| |_  | |__  | | _____      __
+    | |  | |/ __| |/ / _ \ __| |  __| | |/ _ \ \ /\ / /
+    | |  | | (__|   <  __/ |_  | |    | | (_) \ V  V /
+    |_|  |_|\___|_|\_\___|\__| |_|    |_|\___/ \_/\_/
+
+  >> Support Ticket Microservice <<
+  :: TicketFlow Framework ::  (v1.0-SNAPSHOT)
+  PostgreSQL | Kafka | Resilience4j | Keycloak

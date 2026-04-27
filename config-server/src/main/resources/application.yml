@@ -1,0 +1,44 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      enabled: false
+      server:
+        git:
+          uri: https://github.com/smitch-dev/ticketflow-config
+          basedir: /tmp/config-repo
+          default-label: main
+          clone-on-start: true
+          force-pull: true
+
+  security:
+    user:
+      name: user
+      password: password
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: "http://zipkin:9411/api/v2/spans"
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus, tracing
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true

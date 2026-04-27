@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: ticket-service
+  config:
+    import: "optional:configserver:http://config-server:8888"
+  cloud:
+    config:
+      fail-fast: true
+
+logging:
+  level:
+    org.springframework.cloud.config.client: DEBUG
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+         #'keycloak'
+          issuer-uri: http://keycloak:8180/realms/ticketflow
+          jwk-set-uri: http://keycloak:8180/realms/ticketflow/protocol/openid-connect/certs
